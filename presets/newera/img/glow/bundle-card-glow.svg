@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" preserveAspectRatio="none">
+<!-- Radialer Verlauf 1:1 aus Figma (gradientTransform invertiert), wird auf die Elementgroesse gestreckt -->
+<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx=".5" cy=".5" r=".5" gradientTransform="matrix(-1.24598 0.00000 0.00000 -0.71159 1.64138 0.85648)"><stop offset="0" stop-color="#ffdd00"/><stop offset="1" stop-color="#1c1d21"/></radialGradient></defs>
+<rect width="1" height="1" fill="url(#g)" opacity="0.28"/>
+</svg>
