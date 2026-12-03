@@ -2461,8 +2461,8 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  height: 32px;
-  padding: 0 27px;            /* Breite wie Figma (135 px) */
+  height: 32.4px;
+  padding: 1px 27px 0;        /* Breite wie Figma (135 px); 1px oben setzt den Text wie in Figma minimal tiefer */
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: url("../newera/img/glow/badge-glow.svg") 0 0 / 100% 100% no-repeat;
   color: #faf447;
