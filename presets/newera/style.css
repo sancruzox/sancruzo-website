@@ -2375,7 +2375,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   font-size: 25px; font-size: max(18px, 4.42cqw);
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   color: #fff;
   margin: 0;
 }
@@ -2530,4 +2530,31 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   .artist-cross-sell { padding: 56px 20px; }
   .fg-head { font-size: 1.875rem; }  /* 30px */
   .pricing-section .fg-head { margin-bottom: 44px; }
+}
+
+/* ----- Workflow-Variante "wf-row": drei kleinere Karten nebeneinander
+   (ohne Tutorial-Karte). Aktiv nur mit der Klasse wf-row an der Section,
+   auf allen Seiten mit Workflow-Section. ----- */
+@media (min-width: 992px) {
+  .workflow.wf-row .wf-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1260px;
+  }
+  .workflow.wf-row .wf-card {
+    aspect-ratio: 568 / 500;
+    border-radius: 24px;
+  }
+  .workflow.wf-row .wf-text {
+    left: 6.5cqw;
+    right: 6.5cqw;
+    top: 7cqw;
+  }
+  .workflow.wf-row .wf-title { font-size: max(18px, 5.4cqw); }
+  .workflow.wf-row .wf-line {
+    font-size: max(14px, 3.75cqw);
+    max-width: 100%;
+    margin-top: 2.6cqw;
+  }
+  .workflow.wf-row .wf-line br { display: none; }
 }
