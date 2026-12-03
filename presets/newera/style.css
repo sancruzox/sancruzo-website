@@ -2057,6 +2057,26 @@ html {
    farblich ab. Nicht entfernen. */
 html { background-image: linear-gradient(#0a0c13, #0a0c14); }
 
+/* ----- Hero-Glow ("Rectangle 3063" in Figma): 1920 x 1046 ab Unterkante Nav,
+   rechts verankert. Hero und .brete sind eigene Ebenen (z-index 0), damit der
+   Glow ueber dem Seitenhintergrund, aber unter der Preset-Box liegt. ----- */
+.hero { position: relative; z-index: 0; }
+.brete { position: relative; z-index: 0; }
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1920px;
+  height: 1046px;
+  background: url("img/glow/hero-glow.svg") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (max-width: 767px) {
+  .hero::before { width: 960px; height: 523px; }
+}
+
 /* ----- Section-Kopf: Eyebrow / Titel / Zeile (alle Masse in em des Titels) ----- */
 .fg-section { padding: 90px 0; }
 .fg-head {
@@ -2209,9 +2229,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
 .hero .buy-button-wrapper .buy-button.sc-btn {
   min-height: 48.5px;
   padding: 0 100px;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 700;
-  font-size: 15px;
+  /* Schrift wie die Buttons weiter unten (Geist 600, 16 px aus .sc-btn) */
 }
 @media (max-width: 767px) {
   .main-heading {
@@ -2228,7 +2246,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   font-family: "Geist", "Montserrat", sans-serif;
   font-weight: 500;
   font-size: 25px;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
 }
 .inner-text {
   font-family: "Geist", "Montserrat", sans-serif;
@@ -2236,6 +2254,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   font-size: 16px;
   line-height: 1.52;
   letter-spacing: -0.01em;
+  color: #d2d2d2;
 }
 .wave-title {
   font-family: "Geist", "Montserrat", sans-serif;
@@ -2333,9 +2352,13 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   height: auto;
   display: none;
 }
+.wf-text[data-daw] { display: none; }
 .workflow[data-daw="fl"] .wf-img[data-daw="fl"],
 .workflow[data-daw="logic"] .wf-img[data-daw="logic"],
-.workflow[data-daw="waves"] .wf-img[data-daw="waves"] {
+.workflow[data-daw="waves"] .wf-img[data-daw="waves"],
+.workflow[data-daw="fl"] .wf-text[data-daw="fl"],
+.workflow[data-daw="logic"] .wf-text[data-daw="logic"],
+.workflow[data-daw="waves"] .wf-text[data-daw="waves"] {
   display: block;
   animation: wfFade 0.35s ease;
 }
@@ -2375,7 +2398,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   .wf-line { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .workflow .wf-img { animation: none; }
+  .workflow .wf-img, .workflow .wf-text { animation: none; }
 }
 
 /* ----- Mixing Highlights + Firmenlogos (Karten selbst bleiben wie bisher) ----- */
@@ -2429,6 +2452,11 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   .backstory-inner { flex-direction: column-reverse; align-items: center; gap: 28px; padding: 32px 22px 36px; border-radius: 24px; }
   .backstory-text { align-items: center; text-align: center; }
 }
+
+/* ----- San Cruzo Plugins: vorerst ausgeblendet -----
+   Alles mit class="sc-plugins-only" (z. B. "San Cruzo Plugin Bundle" in den
+   Pricing Cards) wird versteckt. Aktivieren: diese eine Regel loeschen. */
+.sc-plugins-only { display: none !important; }
 
 /* ----- Pricing ----- */
 .pricing-section { padding: 90px 24px; font-family: "Geist", "Montserrat", sans-serif; }

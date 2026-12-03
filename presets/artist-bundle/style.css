@@ -1994,3 +1994,606 @@ html {
     /* display: inline-block; */
     /* padding-bottom: 10px; */
 }
+
+
+/* ----- Hero-Glow wie bei den Einzelpresets (Figma "Rectangle 3063") -----
+   Startet an der Unterkante der Nav, 1920 x 1046 px, rechts verankert.
+   z-index -1: liegt ueber dem Seitenhintergrund, aber unter allen Inhalten.
+   Die SVG liegt im New-Era-Ordner und wird von allen Preset-Seiten geteilt. */
+.hero-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+}
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1920px;
+  height: 1046px;
+  background: url("../newera/img/glow/hero-glow.svg") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (max-width: 767px) {
+  .hero-glow::before { width: 960px; height: 523px; }
+}
+
+/* ===== Buttons wie bei den Einzelpresets (Kopie aus presets/newera/style.css,
+   Schattenformen als SVG aus presets/newera/img/buttons/) ===== */
+/* ----- Buttons: gelbe Pille und dunkle Pille. Schattenformen als SVG, links und
+   rechts an den Ecken verankert, damit sie sich bei anderer Breite nicht verziehen. ----- */
+.sc-btn,
+.buy-button-wrapper .buy-button.sc-btn,
+.plan-button.sc-btn,
+.pricing-card .plan-button.sc-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50.5px;
+  padding: 0 48px;
+  border: 0;
+  border-radius: 999px;
+  font-family: "Geist", "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  color: #171717;
+  cursor: pointer;
+  background:
+    url(../newera/img/buttons/yellow-left.svg) left center / auto 100% no-repeat,
+    url(../newera/img/buttons/yellow-right.svg) right center / auto 100% no-repeat,
+    linear-gradient(180deg, #dbc143 0%, #f2d134 50%, #ffdf41 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 4px 18px rgba(247, 214, 56, 0.15);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+/* Lichtkante innen (liegt wie in Figma ueber den Schattenformen) */
+.sc-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 2px 3px 5.8px #fffad7, inset -1.2px -1.5px 2px rgba(255, 244, 180, 0.6);
+}
+/* 1px Verlaufskontur */
+.sc-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 246, 190, 0.95) 0%, rgba(214, 176, 30, 0.6) 43%, rgba(214, 176, 30, 0.6) 86%, rgba(228, 197, 73, 0.7) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.sc-btn:hover,
+.buy-button-wrapper .buy-button.sc-btn:hover,
+.plan-button.sc-btn:hover,
+.pricing-card .plan-button.sc-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  color: #171717;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), 0 4px 18px rgba(247, 214, 56, 0.15);
+}
+.sc-btn.sc-btn--dark,
+.plan-button.sc-btn.sc-btn--dark {
+  color: #fff;
+  background:
+    url(../newera/img/buttons/dark-left.svg) left center / auto 100% no-repeat,
+    url(../newera/img/buttons/dark-right.svg) right center / auto 100% no-repeat,
+    #1c1d21;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.sc-btn.sc-btn--dark::before { box-shadow: inset -1.2px -1.5px 2px rgba(255, 244, 180, 0.6); }
+.sc-btn.sc-btn--dark::after { background: #fff; }
+.sc-btn.sc-btn--dark:hover,
+.plan-button.sc-btn.sc-btn--dark:hover {
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.buy-button-wrapper .buy-button.sc-btn {
+  min-height: 48.5px;
+  padding: 0 100px;
+}
+@media (max-width: 767px) {
+  .buy-button-wrapper .buy-button.sc-btn { padding: 0 64px; }
+}
+.pricing-card .plan-button.sc-btn { width: 100%; padding: 0; }
+
+
+/* =====================================================================
+   SECTIONS WIE BEI DEN EINZELPRESETS (Kopie aus presets/newera/style.css)
+   Workflow, Highlights, Reviews, Mein Ziel, Pricing, FAQ. Bilder und Glows
+   kommen aus presets/newera/img/.
+   ===================================================================== */
+
+/* Unsichtbarer Verlauf gegen den Chrome-Kachel-Farbfehler (siehe New Era) */
+html { background-image: linear-gradient(#0a0c13, #0a0c14); }
+
+/* =========================================
+   PRICING UPDATE: 2 KARTEN (Gleiche Größe)
+   ========================================= */
+
+.pricing-grid {
+    display: grid;
+    /* Desktop: 2 nebeneinander | Handy: Untereinander */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 30px; 
+    /* WICHTIG: Stretch sorgt dafür, dass beide Boxen exakt gleich hoch sind */
+    align-items: stretch; 
+    max-width: 900px; 
+    margin: 40px auto 0 auto;
+}
+
+/* 1. Die Standard Karte (Links) */
+.pricing-card {
+    /* ... deine existierenden Styles für die Standardkarte ... */
+    /* Nur zur Sicherheit, falls wir margin resetten müssen: */
+    margin: 0; 
+}
+
+/* 2. Die Bestseller Karte (Rechts) - JETZT GLEICHE GRÖSSE */
+.pricing-card.premium-card {
+    /* Design: Gold & Dunkel */
+    border: 2px solid #f6d12e;
+    background: linear-gradient(145deg, #161616, #080808);
+    
+    /* WICHTIG: Kein "transform: scale" mehr -> gleiche Größe wie links */
+    transform: none; 
+    
+    position: relative;
+    z-index: 1;
+    
+    /* Etwas Schatten für den Glow, aber die Box bleibt am Boden */
+    box-shadow: 0 5px 30px rgba(246, 209, 46, 0.15);
+}
+
+/* Der Badge "BESTSELLER" */
+.best-value-badge {
+    position: absolute;
+    top: -15px; /* Sitzt auf der Kante */
+    left: 50%;
+    transform: translateX(-50%);
+    
+    background-color: #f6d12e;
+    color: #000;
+    padding: 6px 18px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* "Du sparst 89%" Text */
+.savings-text {
+    text-align: center;
+    color: #f6d12e;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    font-weight: 650;
+    margin-bottom: -10px;
+    /* Optional: Ein kleines Icon davor? */
+    /* content: "\f00c"; font-family: "Font Awesome 5 Free"; */
+}
+
+/* RESPONSIVE: Handy-Optimierung */
+@media (max-width: 768px) {
+    .pricing-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 40px;
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .pricing-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .pricing-card.premium-card {
+        order: 2;
+        margin-top: 10px;
+    }
+}
+/* ----- Section-Kopf: Eyebrow / Titel / Zeile (alle Masse in em des Titels) ----- */
+.fg-section { padding: 90px 0; }
+.fg-head {
+  font-size: 2.5rem;                 /* = Titelgroesse 40px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  font-family: "Geist", "Montserrat", sans-serif;
+}
+.fg-head--left { align-items: flex-start; text-align: left; }
+.fg-head .fg-eyebrow {
+  font-family: "Geist Mono", monospace;
+  font-size: max(11px, 0.303em);     /* 12.12px */
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #909090;
+  margin: 0;
+}
+.fg-head .fg-title {
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+  margin: 0.625em 0 0;
+}
+.fg-head .fg-line,
+.fg-line {
+  font-size: max(14px, 0.394em);     /* 15.76px */
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  color: #b7b7b7;
+  text-wrap: balance;
+  margin: 0.76em 0 0;
+}
+.fg-accent { color: #ffdd00; }
+.fg-serif {
+  font-family: "Instrument Serif", "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05em;                 /* 42px neben 40px */
+  letter-spacing: -0.02em;
+}
+
+/* ----- Workflow: Tabs (Dock) und vier Karten ----- */
+.workflow { padding-top: 160px; }
+.wf-dock {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  width: max-content;
+  margin: 34px auto 0;
+  padding: 10px 14px 13px;
+  background: #121419;
+  border: 1px solid #343333;
+  border-radius: 14px;
+  box-shadow: 0 0 9.1px 3px rgba(0, 0, 0, 0.75);
+}
+.wf-tab {
+  position: relative;
+  display: block;
+  width: 61px;
+  height: 61px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.2s ease;
+}
+.wf-tab img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.wf-tab:hover { opacity: 0.75; }
+.wf-tab.is-active { opacity: 1; }
+.wf-tab.is-active::after {          /* Punkt unter dem aktiven Logo */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #a7a7a7;
+}
+.wf-tab:focus-visible { outline: 2px solid #ffdd00; outline-offset: 3px; border-radius: 12px; }
+.wf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  max-width: 1150px;
+  margin: 59px auto 0;
+}
+.wf-card {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 568 / 460;
+  overflow: hidden;
+  border-radius: 28px;
+  background: rgba(18, 20, 25, 0.45);
+  border: 1px solid #343333;
+  box-shadow: 0 4px 16.6px rgba(0, 0, 0, 0.79);
+  font-family: "Geist", "Montserrat", sans-serif;
+}
+.wf-img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  display: none;
+}
+.wf-text[data-daw] { display: none; }
+.workflow[data-daw="fl"] .wf-img[data-daw="fl"],
+.workflow[data-daw="logic"] .wf-img[data-daw="logic"],
+.workflow[data-daw="waves"] .wf-img[data-daw="waves"],
+.workflow[data-daw="fl"] .wf-text[data-daw="fl"],
+.workflow[data-daw="logic"] .wf-text[data-daw="logic"],
+.workflow[data-daw="waves"] .wf-text[data-daw="waves"] {
+  display: block;
+  animation: wfFade 0.35s ease;
+}
+@keyframes wfFade { from { opacity: 0; } to { opacity: 1; } }
+/* Text skaliert mit der Kartenbreite (cqw); die px-Werte davor sind der Fallback */
+.wf-text {
+  position: absolute;
+  z-index: 1;
+  left: 31px;  left: 5.5cqw;
+  right: 31px; right: 5.5cqw;
+  top: 35px;   top: 6.2cqw;
+}
+.wf-title {
+  font-size: 25px; font-size: max(18px, 4.42cqw);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin: 0;
+}
+.wf-line {
+  font-size: 18px; font-size: max(13.5px, 3.18cqw);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #b7b7b7;
+  max-width: 464px; max-width: 82cqw;
+  text-wrap: balance;
+  margin: 12px 0 0; margin-top: 2.1cqw;
+}
+@media (max-width: 767px) {
+  .workflow { padding-top: 72px; }
+  .wf-dock { gap: 14px; padding: 9px 12px 12px; margin-top: 26px; }
+  .wf-tab { width: 52px; height: 52px; }
+  .wf-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 36px; }
+  .wf-card { aspect-ratio: 568 / 500; border-radius: 22px; }
+  .wf-line { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow .wf-img, .workflow .wf-text { animation: none; }
+}
+
+/* ----- Mixing Highlights + Firmenlogos (Karten selbst bleiben wie bisher) ----- */
+.highlight-section.sec { padding: 90px 0; }
+.highlight-section .highlight-scroller { margin-top: 27px; }
+.highlight-section .highlight-swiper-mobile { margin-top: 32px; }
+.brand-strip__title {
+  font-family: "Geist", "Montserrat", sans-serif;
+  font-size: 15.76px;
+  text-align: center;
+  margin: 27px 0 54px;
+}
+.brand-strip__logos img { max-width: 803px; opacity: 1; filter: none; }
+@media (max-width: 991px) {
+  .brand-strip__title { margin: 40px 0 24px; }
+}
+
+/* ----- Reviews (Slider und Pfeile unveraendert) ----- */
+.section-reviews { padding: 90px 0; }
+.section-reviews .reviews-slider-wrapper { margin-top: 16px; }
+.section-reviews .google-ref-link,
+.section-reviews .google-ref-link:hover { color: inherit; text-decoration: none; border-bottom: 0; }
+.section-reviews .google-ref-link:hover { color: #fff; }
+
+/* ----- Mein Ziel ----- */
+.backstory { background: none; padding: 90px 0; }
+/* Karte mit gelbem Glow unten rechts (Figma: 924 x 327, Radius 31, Rand weiss 25 %) */
+.backstory-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  box-sizing: border-box;
+  max-width: 924px;
+  margin: 0 auto;
+  padding: 53px 54px 57px 47px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 31px;
+  background: url("../newera/img/glow/backstory-glow.svg") 0 0 / 100% 100% no-repeat;
+}
+.backstory-text .fg-line { max-width: 512px; text-wrap: pretty; margin-top: 0.9em; }
+.backstory-photo {
+  flex-shrink: 0;
+  width: 217px;
+  height: 217px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .backstory { padding: 56px 20px; }
+  .backstory-inner { flex-direction: column-reverse; align-items: center; gap: 28px; padding: 32px 22px 36px; border-radius: 24px; }
+  .backstory-text { align-items: center; text-align: center; }
+}
+
+/* ----- San Cruzo Plugins: vorerst ausgeblendet -----
+   Alles mit class="sc-plugins-only" (z. B. "San Cruzo Plugin Bundle" in den
+   Pricing Cards) wird versteckt. Aktivieren: diese eine Regel loeschen. */
+.sc-plugins-only { display: none !important; }
+
+/* ----- Pricing ----- */
+.pricing-section { padding: 90px 24px; font-family: "Geist", "Montserrat", sans-serif; }
+.pricing-section .fg-head { margin-bottom: 56px; }
+.pricing-section .pricing-grid { margin-top: 0; }
+.pricing-card .plan-name,
+.pricing-card .plan-name-highlight { font-weight: 400; letter-spacing: 0.02em; }
+.pricing-card .price { font-weight: 600; letter-spacing: -0.03em; }
+.pricing-card .price-old { font-weight: 600; letter-spacing: 0; }
+.plan-features li { font-size: 16px; font-weight: 300; letter-spacing: 0.03em; }
+.plan-features li strong { font-weight: 600; }
+.plan-features li::before { font-family: "Montserrat", sans-serif; }
+/* Bundle-Karte: grauer Rand + gelber Glow rechts statt Goldrahmen (Figma) */
+.pricing-card.premium-card {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: url("../newera/img/glow/bundle-card-glow.svg") 0 0 / 100% 100% no-repeat;
+  box-shadow: none;
+}
+.best-value-badge {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  top: -13px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: url("../newera/img/glow/badge-glow.svg") 0 0 / 100% 100% no-repeat;
+  color: #faf447;
+  font-family: "Geist", "Montserrat", sans-serif;
+  font-size: 13.6px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.savings-text { font-weight: 400; letter-spacing: 0.02em; }
+.plan-button.sc-btn { width: 100%; padding: 0; }
+
+/* ----- Artist Bundle Upsell (im selben Stil wie die uebrigen Sections) ----- */
+.artist-cross-sell {
+  border-top: 0;
+  padding: 90px 20px;
+  font-family: "Geist", "Montserrat", sans-serif;
+}
+.artist-cross-sell .image-wrapper img { margin: 48px auto 28px; }
+.artist-cross-sell .product-price-old {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #888;
+  margin-bottom: 0;
+}
+.artist-cross-sell .product-price {
+  font-family: inherit;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 26px;
+}
+
+/* ----- FAQ (Titel im neuen Stil) ----- */
+.faq.sec { padding: 90px 0; }
+.faq { font-family: "Geist", "Montserrat", sans-serif; }
+.faq .faq-head { margin-bottom: 40px; }
+
+@media (max-width: 767px) {
+  .fg-section,
+  .highlight-section.sec,
+  .section-reviews,
+  .faq.sec { padding-top: 56px; padding-bottom: 56px; }
+  .pricing-section { padding: 56px 20px; }
+  .artist-cross-sell { padding: 56px 20px; }
+  .fg-head { font-size: 1.875rem; }  /* 30px */
+  .pricing-section .fg-head { margin-bottom: 44px; }
+}
+
+/* ----- Bundle-eigene Sections im selben Kopf-Stil ----- */
+.bundle-content-section .content-head { margin-bottom: 40px; }
+.single-presets .fg-head { margin-bottom: 0; }
+/* body als eigene Ebene: sonst verdeckt der body-Hintergrund den Hero-Glow (z-index -1),
+   seit html den unsichtbaren Verlauf traegt */
+body { position: relative; z-index: 0; background-color: transparent; }
+/* body-Hintergrund transparent: die Farbe kommt komplett vom html-Verlauf.
+   Eine einfarbige Flaeche ueber die ganze Seitenhoehe loest in Chrome (Mac)
+   dunkle Streifen in grossen Abstaenden aus. */
+
+/* =====================================================================
+   SCHRIFTEN WIE BEI DEN EINZELPRESETS: Hero-Preis, Kompatibel-Banner,
+   Artist Collection (nur Typo, Farben und Layout bleiben)
+   ===================================================================== */
+.hero-price {
+  font-family: "Geist", "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+/* Kompatibel-Banner: wie .compat-group-title */
+.compatible-section h3 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 20px;
+}
+
+/* Artist-Tabs */
+.tab-name {
+  font-family: "Geist", "Montserrat", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Box: Titel wie .brete .box .inner-heading, Text wie .inner-text */
+.display-title {
+  font-family: "Geist", "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 25px;
+  letter-spacing: -0.01em;
+}
+.display-text,
+.display-text p {
+  font-family: "Geist", "Montserrat", sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.52;
+  letter-spacing: -0.01em;
+}
+.display-content-box .wave-title {
+  font-family: "Geist", "Montserrat", sans-serif;
+  font-weight: 300;
+  font-size: 12px !important;
+}
+.mobile-disclaimer {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+}
+@media (max-width: 767px) {
+  .display-title { font-size: 22px; }
+}
+/* "29€ WERT"-Label (und Hinweis) in der Box behalten ihre alte Schrift */
+.display-title div[style*="position: absolute"],
+.display-text div[style*="position: absolute"] {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* "Kein offizielles Produkt"-Hinweis: immer direkt unter der Box statt
+   per festem top-Wert aus dem Text heraus positioniert */
+.display-text div[style*="position: absolute"] { display: none !important; }
+.mobile-disclaimer {
+  display: block;
+  font-size: 10px;
+  color: #888;
+  text-align: right;
+  margin: 8px 0 0;
+  padding-right: 4px;
+}
+@media (max-width: 767px) {
+  .mobile-disclaimer { text-align: left; padding-left: 2px; }
+}

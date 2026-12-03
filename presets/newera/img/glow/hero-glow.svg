@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" preserveAspectRatio="none">
+<!-- "Rectangle 3063" aus Figma (1920 x 1046): radialer Verlauf oben rechts, Fuellung 25 % -->
+<defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx=".5" cy=".5" r=".5" gradientTransform="matrix(-0.45313 0.98088 -0.45050 -0.70119 1.29921 -0.05046)"><stop offset="0" stop-color="#fff200" stop-opacity=".78"/><stop offset="1" stop-color="#737373" stop-opacity="0"/></radialGradient></defs>
+<rect width="1" height="1" fill="url(#g)" opacity=".25"/>
+</svg>
