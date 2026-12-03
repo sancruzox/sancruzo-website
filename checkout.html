@@ -15,69 +15,85 @@
     <link rel="icon" type="image/png" href="https://sancruzowebsite.b-cdn.net/S-Blitz%20Logo%20Design%202024.png">
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
     <style>
+        /* Layout und Typo nach dem Shopify-Checkout (Figma-Frame "Shopify Checkout").
+           Das Formular links ist der Paddle-iFrame und laesst sich von hier nicht stylen. */
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
+        :root {
+            --co-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --co-line: #dedede;
+            --co-side: #f5f5f5;
+            --co-muted: #707070;
+        }
+
+        html, body { background: #fff; }
         body {
-            background: #f0f0f0;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-family: var(--co-font);
+            color: #000;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
         }
 
-        /* NAV */
-        .checkout-nav {
+        /* Breite wie bei Shopify: 500 px Formular + 400 px Warenkorb, mittig */
+        .co-wrap {
             width: 100%;
-            padding: 18px 40px;
-            background: #f0f0f0;
-            border-bottom: 1px solid rgba(0,0,0,0.09);
+            max-width: 985px;
+            margin: 0 auto;
         }
-        @media (max-width: 700px) {
-            .checkout-nav {
-                padding: 16px 20px;
-            }
+
+        /* HEADER */
+        .checkout-nav {
+            background: #fff;
+            border-bottom: 1px solid var(--co-line);
         }
-        .checkout-nav a {
+        .checkout-nav .co-wrap {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .checkout-nav .co-logo {
             display: inline-flex;
             align-items: center;
             gap: 10px;
             text-decoration: none;
-        }
-        .checkout-nav img {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-        }
-        .checkout-nav span {
             color: #000;
-            font-size: 15px;
+        }
+        .checkout-nav .co-logo img {
+            width: 26px;
+            height: 26px;
+            border-radius: 2px;
+        }
+        .checkout-nav .co-logo span {
+            font-size: 19px;
             font-weight: 600;
         }
 
-        /* LAYOUT */
+        /* ZWEI SPALTEN: links weiss, rechts grau bis zum Bildschirmrand */
+        .checkout-main {
+            flex: 1;
+            background: linear-gradient(to right, #fff 50%, var(--co-side) 50%);
+        }
         .checkout-layout {
-            width: 100%;
-            max-width: 980px;
-            padding: 40px 32px 80px;
-            display: flex;
-            align-items: flex-start;
-            gap: 32px;
+            display: grid;
+            grid-template-columns: 543px 442px;
+            min-height: calc(100vh - 65px);
         }
-
-        /* LEFT — Paddle iFrame in weißer Karte */
         .col-checkout {
-            flex: 1 1 0;
+            background: #fff;
+            padding: 38px 43px 80px 0;
             min-width: 0;
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 1px 6px rgba(0,0,0,0.07);
-            padding: 28px;
+        }
+        .col-summary {
+            background: var(--co-side);
+            border-left: 1px solid var(--co-line);
+            padding: 26px 0 40px 42px;
+            box-shadow: 0 0 0 100vmax var(--co-side);
+            clip-path: inset(0 -100vmax 0 0);
         }
 
-        #paddle-checkout-container {
-            width: 100%;
-        }
+        #paddle-checkout-container { width: 100%; }
 
         .status-msg {
             text-align: center;
@@ -86,51 +102,34 @@
             color: #999;
         }
         .status-msg.error { color: #e05555; }
+        .col-checkout .status-msg.hidden { display: none; }
 
-
-        /* RIGHT — Warenkorb (kein weißer Hintergrund) */
-        .col-summary {
-            flex: 0 0 320px;
-            display: none;
-            padding-top: 4px;
-        }
-        .col-summary.visible { display: block; }
-
-        /* Zurück-Link */
+        /* WARENKORB – Werte wie im Shopify-Checkout: SF Pro (Systemschrift),
+           14 px normal fuer Zeilen, 18 px halbfett fuer die Summe, keine Laufweite */
         .back-link {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 13px;
-            color: #777;
+            font: 400 14px/1.5 var(--co-font);
+            color: var(--co-muted);
             text-decoration: none;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             cursor: pointer;
             background: none;
             border: none;
             padding: 0;
-            font-family: inherit;
         }
-        .back-link:hover { color: #333; }
+        .back-link:hover { color: #000; }
         .back-link svg { flex-shrink: 0; }
 
-        .summary-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: #111;
-            margin-bottom: 24px;
-        }
-
-        /* Produktzeile */
         .summary-product {
             display: flex;
             align-items: center;
             gap: 14px;
-            margin-bottom: 20px;
         }
         .summary-img {
-            width: 60px;
-            height: 60px;
+            width: 64px;
+            height: 64px;
             border-radius: 8px;
             object-fit: contain;
             object-position: center;
@@ -138,165 +137,121 @@
             background: transparent;
             flex-shrink: 0;
         }
-        .summary-product-info {
-            flex: 1;
-        }
-        .summary-product-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: #111;
-            line-height: 1.3;
-        }
-        .summary-product-sub {
-            font-size: 12px;
-            color: #888;
-            margin-top: 2px;
-        }
+        .summary-product-info { flex: 1; min-width: 0; }
+        .summary-product-name,
         .summary-product-price {
             font-size: 14px;
-            font-weight: 600;
-            color: #111;
-            white-space: nowrap;
+            font-weight: 400;
+            line-height: 21px;
+        }
+        .summary-product-price { white-space: nowrap; }
+        .summary-product-sub {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 18px;
+            color: var(--co-muted);
         }
 
-        /* Divider */
-        .summary-divider {
-            height: 1px;
-            background: rgba(0,0,0,0.12);
-            margin: 16px 0;
-        }
-
-        /* Gesamtbetrag */
         .summary-total-row {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            margin-top: 34px;
         }
-        .summary-total-label {
-            font-size: 16px;
-            font-weight: 700;
-            color: #111;
-        }
+        .summary-total-label,
         .summary-total-price {
-            font-size: 20px;
-            font-weight: 700;
-            color: #111;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 28px;
         }
-
-
-        /* MwSt.-Hinweis unter Gesamtbetrag */
-        .summary-tax {
+        .summary-total-amount { display: inline-flex; align-items: baseline; gap: 8px; }
+        .summary-currency {
             font-size: 12px;
-            color: #888;
-            margin-top: 4px;
-            text-align: right;
+            font-weight: 400;
+            color: var(--co-muted);
+        }
+        .summary-tax {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 21px;
+            color: var(--co-muted);
         }
 
-        /* Vertrauenshinweise */
-        .trust-list {
-            list-style: none;
-            margin-top: 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .trust-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            font-size: 13px;
-            line-height: 1.4;
-            color: #555;
-        }
-        .trust-list svg { flex-shrink: 0; margin-top: 1px; }
-        .trust-mobile { display: none; }
-
-        /* Ladezustand: bleibt sichtbar, bis Paddle "checkout.loaded" meldet */
-        .col-checkout .status-msg.hidden { display: none; }
-
-        /* MOBILE */
-        @media (max-width: 700px) {
+        /* SCHMALER ALS 1000 px: eine Spalte, Warenkorb grau oben (wie Shopify mobil) */
+        @media (max-width: 999px) {
+            .co-wrap { padding: 0 20px; }
+            .checkout-main { background: #fff; }
             .checkout-layout {
-                flex-direction: column;
-                padding: 16px 12px 60px;
-                gap: 20px;
+                grid-template-columns: 1fr;
+                min-height: 0;
+                max-width: 560px;
             }
-            .col-checkout {
-                width: 100%;
-                padding: 12px;
-            }
+            .checkout-nav .co-wrap { max-width: 560px; height: 58px; }
             .col-summary {
-                flex: none;
-                width: 100%;
                 order: -1;
+                border-left: 0;
+                padding: 20px 0 22px;
+                /* graue Flaeche + Trennlinie unten ueber die volle Bildschirmbreite */
+                box-shadow: 0 0 0 100vmax var(--co-side), 0 1px 0 100vmax var(--co-line);
+                clip-path: inset(0 -100vmax -1px -100vmax);
             }
-            /* Kompakter Warenkorb oben, damit das Formular schneller sichtbar ist */
-            .summary-title { display: none; }
-            .back-link { margin-bottom: 12px; }
-            .summary-product { margin-bottom: 12px; }
-            .summary-img { width: 48px; height: 48px; }
-            .summary-divider { margin: 10px 0; }
-            .summary-total-label, .summary-total-price { font-size: 15px; }
-            .col-summary .trust-list { display: none; }
-            .trust-mobile { display: flex; margin: 20px 4px 4px; }
+            .col-checkout { padding: 20px 0 60px; }
+            .summary-img { width: 56px; height: 56px; }
+            .summary-total-row { margin-top: 16px; }
+            .back-link { margin-bottom: 10px; }
         }
     </style>
 </head>
 <body>
 
     <nav class="checkout-nav">
-        <a href="https://sancruzo.com/">
-            <img src="https://sancruzowebsite.b-cdn.net/San%20Cruzo%20Logo%202026%20-%20Rund.png" alt="San Cruzo">
-            <span>San Cruzo</span>
-        </a>
+        <div class="co-wrap">
+            <a class="co-logo" href="https://sancruzo.com/">
+                <img src="https://sancruzowebsite.b-cdn.net/S-Blitz%20Logo%20Design%20mit%20schwarz%20.png" alt="San Cruzo">
+                <span>San Cruzo</span>
+            </a>
+        </div>
     </nav>
 
-    <div class="checkout-layout">
+    <main class="checkout-main">
+    <div class="co-wrap checkout-layout">
 
-        <!-- LINKS: Paddle Checkout (weiße Karte) -->
+        <!-- LINKS: Paddle Checkout -->
         <div class="col-checkout">
             <p class="status-msg" id="status-msg">Checkout wird geladen…</p>
             <div id="paddle-checkout-container" class="paddle-checkout-container"></div>
-            <ul class="trust-list trust-mobile">
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Sichere Zahlung mit PayPal, Karte oder Apple Pay</span></li>
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Download-Link sofort per E-Mail</span></li>
-            </ul>
         </div>
 
-        <!-- RECHTS: Warenkorb (grau, kein weißer Container) -->
-        <div class="col-summary" id="col-summary">
-            <button class="back-link" onclick="history.back()">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- RECHTS: Warenkorb (grau) -->
+        <aside class="col-summary" id="col-summary">
+            <button class="back-link" type="button" onclick="history.back()">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 Zurück
             </button>
-            <h2 class="summary-title">Dein Warenkorb</h2>
 
             <div class="summary-product">
                 <img class="summary-img" id="product-img" src="" alt="">
                 <div class="summary-product-info">
                     <p class="summary-product-name" id="product-name"></p>
-                    <p class="summary-product-sub">Digitaler Download</p>
+                    <p class="summary-product-sub" id="product-sub" hidden></p>
                 </div>
                 <span class="summary-product-price" id="product-price"></span>
             </div>
 
-            <div class="summary-divider"></div>
-
             <div class="summary-total-row">
-                <span class="summary-total-label">Gesamtbetrag</span>
-                <span class="summary-total-price" id="total-price"></span>
+                <span class="summary-total-label">Gesamt</span>
+                <span class="summary-total-amount">
+                    <span class="summary-currency" id="total-currency">EUR</span>
+                    <span class="summary-total-price" id="total-price"></span>
+                </span>
             </div>
-            <p class="summary-tax" id="total-tax">inkl. MwSt.</p>
-
-            <ul class="trust-list">
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Sichere Zahlung mit PayPal, Karte oder Apple Pay</span></li>
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Download-Link sofort per E-Mail</span></li>
-            </ul>
-        </div>
+            <p class="summary-tax" id="total-tax">inkl. MwSt</p>
+        </aside>
 
     </div>
+    </main>
 
 <script>
     const PRODUCTS = {
@@ -348,9 +303,10 @@
         const item = data.items?.[0];
         if (item?.totals?.total != null) $('product-price').textContent = formatMoney(item.totals.total, currency);
         $('total-price').textContent = formatMoney(totals.total, currency);
+        $('total-currency').textContent = currency;
         $('total-tax').textContent = totals.tax > 0
-            ? 'inkl. ' + formatMoney(totals.tax, currency) + ' MwSt.'
-            : 'inkl. MwSt.';
+            ? 'inkl. ' + formatMoney(totals.tax, currency) + ' MwSt'
+            : 'inkl. MwSt';
     }
 
     function ga4Items(data) {
@@ -436,6 +392,9 @@
         }
     }
 
+    // Unbekanntes Produkt: Warenkorb ausblenden, Paddle zeigt die Posten selbst
+    if (!product) $('col-summary').hidden = true;
+
     if (!priceId) {
         $('status-msg').textContent = 'Kein Produkt angegeben.';
         $('status-msg').classList.add('error');
@@ -444,10 +403,11 @@
             $('product-img').src           = product.img;
             $('product-img').alt           = product.name;
             $('product-name').textContent  = product.name;
-            $('product-price').textContent = product.price;   // Platzhalter, bis Paddle die echten Beträge liefert
-            $('total-price').textContent   = product.price;
-            if (product.sub) $('product-name').nextElementSibling.textContent = product.sub;
-            $('col-summary').classList.add('visible');
+            // Platzhalter im Shopify-Format ("29,00 €"), bis Paddle die echten Beträge liefert
+            const placeholder = formatMoney(parseFloat(product.price.replace(/[^0-9.,]/g, '').replace(',', '.')), 'EUR');
+            $('product-price').textContent = placeholder;
+            $('total-price').textContent   = placeholder;
+            if (product.sub) { $('product-sub').textContent = product.sub; $('product-sub').hidden = false; }
         }
 
         Paddle.Initialize({
