@@ -2480,8 +2480,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   align-items: center;
   box-sizing: border-box;
   height: 32px;
-  top: -13px;
-  padding: 0 20px;
+  padding: 0 27px;            /* Breite wie Figma (135 px) */
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: url("img/glow/badge-glow.svg") 0 0 / 100% 100% no-repeat;
   color: #faf447;
@@ -2489,6 +2488,11 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   font-size: 13.6px;
   font-weight: 500;
   letter-spacing: 0.03em;
+  /* wie Figma: Normalschreibung, Text mittig, 15.8 px ueber der Kartenkante */
+  text-transform: none;
+  justify-content: center;
+  text-align: center;
+  top: -16.8px;               /* bezogen auf die Innenkante (1px Rahmen) */
 }
 .savings-text { font-weight: 400; letter-spacing: 0.02em; }
 .plan-button.sc-btn { width: 100%; padding: 0; }
