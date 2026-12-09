@@ -233,7 +233,7 @@ body { background-color: #181818; color: #fff; font-family: 'Montserrat', sans-s
 .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
 .cat-box { background: #1e2026; padding: 40px 30px; border-radius: 12px; text-decoration: none; border: 1px solid rgba(255,255,255,0.05); text-align: center; transition: 0.3s; }
 .cat-box:hover { transform: translateY(-3px); border-color: rgba(243, 243, 243, 0.3); }
-.cat-icon { font-size: 2rem; color: #f6d12e; margin-bottom: 20px; }
+.cat-icon { font-size: 2rem; color: #ffd60b; margin-bottom: 20px; }
 .cat-box h3 { color: #fff; font-size: 1.2rem; font-weight: 600; text-transform: uppercase; margin: 0; }
 
 /* --- FOOTER FIX --- */
@@ -347,7 +347,7 @@ body { background-color: #181818; color: #fff; font-family: 'Montserrat', sans-s
     margin-bottom: 40px;
     text-align: center;
 }
-.sub-heading strong { color: #f6d12e; }
+.sub-heading strong { color: #ffd60b; }
 
 /* Wrapper für den Slider */
 .single-presets-slider-wrapper {
@@ -443,7 +443,7 @@ body { background-color: #181818; color: #fff; font-family: 'Montserrat', sans-s
     z-index: 2;
 }
 
-.badge.new { background: #f6d12e; color: #000; }
+.badge.new { background: #ffd60b; color: #000; }
 .badge.best { background: #dcdcdc; color: #000; }
 
 /* Info Bereich unten */
@@ -532,7 +532,7 @@ body { background-color: #181818; color: #fff; font-family: 'Montserrat', sans-s
 
 .single-presets-slider-wrapper .swiper-button-next:hover,
 .single-presets-slider-wrapper .swiper-button-prev:hover {
-    color: #f5ff39;
+    color: #ffd60b;
 }
 
 .compatible-section { 
@@ -627,7 +627,7 @@ body { background-color: #181818; color: #fff; font-family: 'Montserrat', sans-s
 
 .reviews-slider-wrapper .review-next:hover,
 .reviews-slider-wrapper .review-prev:hover {
-    color: #fcff54;
+    color: #ffd60b;
 }
 
 /* Positionierung */

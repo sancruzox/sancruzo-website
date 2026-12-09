@@ -153,7 +153,7 @@ body {
     z-index: 2;
 }
 
-.badge.new { background: #f6d12e; color: #000; }
+.badge.new { background: #ffd60b; color: #000; }
 .badge.best { background: #fff; color: #000; }
 
 /* Info Bereich unten */
@@ -239,7 +239,7 @@ body {
 }
 
 .hero-badge {
-    background-color: #f6d12e;
+    background-color: #ffd60b;
     color: #000;
     font-weight: 600;
     font-size: 0.8rem; /* Kleiner */
@@ -284,7 +284,7 @@ body {
 }
 
 .new-price {
-    color: #f6d12e;
+    color: #ffd60b;
     font-size: 1.8rem; /* Kleiner, aber immer noch dominant */
     font-weight: 700;
     font-family: 'Barlow Condensed', sans-serif;
@@ -402,9 +402,9 @@ body {
 }
 
 .filter-btn:hover, .filter-btn.active {
-    border-color: #f6d12e;
-    color: #f6d12e;
-    background: rgba(246, 209, 46, 0.1);
+    border-color: #ffd60b;
+    color: #ffd60b;
+    background: rgba(255, 214, 11, 0.1);
 }
 .site-footer {
   background: #151515;

@@ -134,12 +134,12 @@ body {
 }
 
 .nav-item.active .nav-icon {
-    background: #f7d638;
+    background: #ffd60b;
     color: #000;
 }
 
 .nav-item.active .nav-icon-home {
-    background: #f7d638;
+    background: #ffd60b;
     color: #000;
 }
 

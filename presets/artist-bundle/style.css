@@ -379,7 +379,7 @@ body {
 .display-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #f6d12e; /* Gold */
+    color: #ffd60b; /* Gold */
     margin-bottom: 20px;
     line-height: 1.3;
 }
@@ -584,7 +584,7 @@ color: #000000;
 
 .reviews-slider-wrapper .review-next:hover,
 .reviews-slider-wrapper .review-prev:hover {
-    color: #fcff54;
+    color: #ffd60b;
 }
 
 /* Positionierung */
@@ -858,7 +858,7 @@ color: #000000;
   text-align: left;
 }
 .faq .faq-question:hover .faq-icon {
-  border-color: #f6d12e;
+  border-color: #ffd60b;
 }
 .faq .faq-icon {
   width: 26px;
@@ -1251,7 +1251,7 @@ color: #000000;
 
 .price-main {
   color: #ffffff;
-  text-shadow: 0 0 0px rgba(246,255,79,0.2);
+  text-shadow: 0 0 0px rgba(255,214,11,0.2);
 }
 
 /* Features */
@@ -1277,7 +1277,7 @@ color: #000000;
   position: absolute;
   left: 0;
   top: 0;
-  color: #f6ff4f;
+  color: #ffd60b;
   font-weight: 700;
 }
 .plan-features li.unavailable {
@@ -1551,7 +1551,7 @@ color: #000000;
 
     /* 4. Der aktive Punkt */
     html body .highlight-section .highlight-swiper-mobile .swiper-pagination-bullet-active {
-        background: #f6d12e !important; /* Gold */
+        background: #ffd60b !important; /* Gold */
         transform: scale(1.3) !important;
     }
 }
@@ -1653,7 +1653,7 @@ color: #000000;
 
 .single-item:hover {
     transform: translateY(-3px); /* Nicht ganz so hoch springen */
-    border-color: #f6d12e;
+    border-color: #ffd60b;
     background: #1f1f1f;
     outline-color: #fff;
 }
@@ -1692,14 +1692,14 @@ color: #000000;
 
 .single-info span {
     font-size: 0.75rem; /* Preis kleiner */
-    color: #f6d12e;
+    color: #ffd60b;
     font-weight: 500;
 }
 
 /* --- PFEILE (Dezent & Gold) --- */
 .single-presets-slider-wrapper .swiper-button-next,
 .single-presets-slider-wrapper .swiper-button-prev {
-    color: #f6d12e !important;
+    color: #ffd60b !important;
     width: 30px !important;  /* Kleinerer Klickbereich */
     height: 30px !important;
     position: absolute !important;
@@ -1727,7 +1727,7 @@ color: #000000;
   }
 
   .swiper-slide span {
-  color: #fff459;
+  color: #ffd60b;
   font-size: 13px;
   font-weight: 400;
 }
@@ -1802,7 +1802,7 @@ html {
 /* Überschrift "Inhalt" */
 .content-title {
     text-align: center;
-    color: #fde047; /* Helles Gelb */
+    color: #ffd60b; /* Helles Gelb */
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 40px;
@@ -1857,7 +1857,7 @@ html {
 
 /* ARTIST PRESET PACK Zeile (Gelb) */
 .final-deal {
-    color: #fde047; /* Gelb */
+    color: #ffd60b; /* Gelb */
     font-weight: 800;
     font-size: 18px; /* Etwas größer */
 }
@@ -2149,7 +2149,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
 /* 2. Die Bestseller Karte (Rechts) - JETZT GLEICHE GRÖSSE */
 .pricing-card.premium-card {
     /* Design: Gold & Dunkel */
-    border: 2px solid #f6d12e;
+    border: 2px solid #ffd60b;
     background: linear-gradient(145deg, #161616, #080808);
     
     /* WICHTIG: Kein "transform: scale" mehr -> gleiche Größe wie links */
@@ -2159,7 +2159,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
     z-index: 1;
     
     /* Etwas Schatten für den Glow, aber die Box bleibt am Boden */
-    box-shadow: 0 5px 30px rgba(246, 209, 46, 0.15);
+    box-shadow: 0 5px 30px rgba(255, 214, 11, 0.15);
 }
 
 /* Der Badge "BESTSELLER" */
@@ -2169,7 +2169,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
     left: 50%;
     transform: translateX(-50%);
     
-    background-color: #f6d12e;
+    background-color: #ffd60b;
     color: #000;
     padding: 6px 18px;
     font-weight: 800;
@@ -2184,7 +2184,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
 /* "Du sparst 89%" Text */
 .savings-text {
     text-align: center;
-    color: #f6d12e;
+    color: #ffd60b;
     font-size: 0.9rem;
     margin-top: 15px;
     font-weight: 650;
@@ -2258,7 +2258,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   text-wrap: balance;
   margin: 0.76em 0 0;
 }
-.fg-accent { color: #ffdd00; }
+.fg-accent { color: #ffd60b; }
 .fg-serif {
   font-family: "Instrument Serif", "Playfair Display", serif;
   font-style: italic;
@@ -2307,7 +2307,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   border-radius: 50%;
   background: #a7a7a7;
 }
-.wf-tab:focus-visible { outline: 2px solid #ffdd00; outline-offset: 3px; border-radius: 12px; }
+.wf-tab:focus-visible { outline: 2px solid #ffd60b; outline-offset: 3px; border-radius: 12px; }
 .wf-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2465,7 +2465,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   padding: 1px 27px 0;        /* Breite wie Figma (135 px); 1px oben setzt den Text wie in Figma minimal tiefer */
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: url("../newera/img/glow/badge-glow.svg") 0 0 / 100% 100% no-repeat;
-  color: #faf447;
+  color: #ffd60b;
   font-family: "Geist", "Montserrat", sans-serif;
   font-size: 13.6px;
   font-weight: 500;
@@ -2627,4 +2627,49 @@ body { position: relative; z-index: 0; background-color: transparent; }
     margin-top: 2.6cqw;
   }
   .workflow.wf-row .wf-line br { display: none; }
+}
+
+/* =====================================================================
+   BUTTONS FLACH (aktuelles Figma-Design: ".plan-button.filled (alt)",
+   ".plan-button.outline (alt)", "Kaufen-Button (alt, flach)").
+   Die glaenzenden Buttons ("Glossy Pill") oben bleiben als deaktivierte
+   Alternative im CSS. Wieder einschalten: <body class="sc-glossy">
+   ===================================================================== */
+body:not(.sc-glossy) .sc-btn,
+body:not(.sc-glossy) .hero .buy-button-wrapper .buy-button.sc-btn,
+body:not(.sc-glossy) .buy-button-wrapper .buy-button.sc-btn,
+body:not(.sc-glossy) .pricing-card .plan-button.sc-btn,
+body:not(.sc-glossy) .artist-cross-sell .gold-cta-button.sc-btn {
+  background: #fbdb3d;
+  box-shadow: none;
+  color: #171717;
+  letter-spacing: 0;
+}
+body:not(.sc-glossy) .sc-btn::before,
+body:not(.sc-glossy) .sc-btn::after { content: none; }
+body:not(.sc-glossy) .sc-btn:hover,
+body:not(.sc-glossy) .hero .buy-button-wrapper .buy-button.sc-btn:hover,
+body:not(.sc-glossy) .buy-button-wrapper .buy-button.sc-btn:hover,
+body:not(.sc-glossy) .pricing-card .plan-button.sc-btn:hover,
+body:not(.sc-glossy) .artist-cross-sell .gold-cta-button.sc-btn:hover {
+  background: #fbdb3d;
+  box-shadow: none;
+  color: #171717;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+/* Outline: transparent, 1px weisser Rahmen innen, weisse Schrift */
+body:not(.sc-glossy) .sc-btn.sc-btn--dark,
+body:not(.sc-glossy) .pricing-card .plan-button.sc-btn.sc-btn--dark {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #fff;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+body:not(.sc-glossy) .sc-btn.sc-btn--dark:hover,
+body:not(.sc-glossy) .pricing-card .plan-button.sc-btn.sc-btn--dark:hover {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px #fff;
+  color: #fff;
+  filter: none;
 }

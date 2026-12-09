@@ -295,7 +295,7 @@ h1, h2, h3, h4, h6,
     max-height: 500px;
     width: auto;
     border-radius: 12px;
-    box-shadow: 0 0 50px rgba(246, 209, 46, 0.1); 
+    box-shadow: 0 0 50px rgba(255, 214, 11, 0.1); 
 }
 
 @media (max-width: 991px) {
@@ -421,7 +421,7 @@ h1, h2, h3, h4, h6,
 }
 
 .accordion-button:not(.collapsed) {
-    color: #f6d12e !important;
+    color: #ffd60b !important;
 }
 
 .accordion-button::after { filter: invert(1); }
@@ -440,7 +440,7 @@ h1, h2, h3, h4, h6,
 }
 
 .learning-title {
-    color: #f6d12e; 
+    color: #ffd60b; 
     font-weight: 500;
     font-size: 1.25rem;
     margin-bottom: 1rem;
@@ -487,7 +487,7 @@ h1, h2, h3, h4, h6,
   text-align: left;
 }
 .faq .faq-question:hover .faq-icon {
-  border-color: #f6d12e;
+  border-color: #ffd60b;
 }
 .faq .faq-icon {
   width: 26px;
@@ -577,7 +577,7 @@ h1, h2, h3, h4, h6,
 }
 
 .feature-star {
-    color: #f6d12e; 
+    color: #ffd60b; 
     font-size: 1rem;
     line-height: 1;
 }
@@ -739,7 +739,7 @@ h1, h2, h3, h4, h6,
 }
 
 .swiper-pagination-bullet-active {
-    background: #f6d12e !important; /* Dein Gold */
+    background: #ffd60b !important; /* Dein Gold */
     transform: scale(1.2);
 }
 
@@ -842,7 +842,7 @@ h1, h2, h3, h4, h6,
   position: absolute;
   left: 0;
   top: 0;
-  color: #fde235;
+  color: #ffd60b;
   font-size: 1.8rem;
   transform: translateY(-7px);
 }

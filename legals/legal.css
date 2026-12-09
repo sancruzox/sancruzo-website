@@ -33,7 +33,7 @@ body.legal-page {
 
 /* Unterüberschriften */
 .legal-container h2 {
-  color: #f6d12e; /* Gelb */
+  color: #ffd60b; /* Gelb */
   font-size: 22px;
   margin-top: 40px;
   margin-bottom: 15px;
@@ -63,7 +63,7 @@ body.legal-page {
 
 /* Links */
 .legal-container a {
-  color: #f6d12e;
+  color: #ffd60b;
   text-decoration: underline;
   transition: color 0.2s ease;
 }
