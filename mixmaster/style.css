@@ -142,7 +142,7 @@ ul { list-style: none; }
 
 /* Badge Anpassung */
 .hero-badge {
-    color: #ffd60b; 
+    color: #ffe044; 
     font-size: 0.9rem; 
     font-weight: 700; 
     letter-spacing: 2px;
@@ -296,7 +296,7 @@ ul { list-style: none; }
     background: #16181f; border: 1px solid rgba(255,255,255,0.05);
     border-radius: 12px; padding: 30px; transition: 0.3s;
 }
-.demo-card:hover { border-color: rgba(255, 214, 11, 0.3); transform: translateY(-5px); }
+.demo-card:hover { border-color: rgba(255, 224, 68, 0.3); transform: translateY(-5px); }
 
 .demo-info h3 { color: #fff; font-size: 1.2rem; margin-bottom: 5px; }
 .demo-info p { color: #666; font-size: 0.85rem; margin-bottom: 20px; }
@@ -309,7 +309,7 @@ ul { list-style: none; }
 .progress-bar {
     flex-grow: 1; height: 4px; background: #333; border-radius: 2px; position: relative;
 }
-.progress-fill { height: 100%; background: #ffd60b; border-radius: 2px; width: 0; }
+.progress-fill { height: 100%; background: #ffe044; border-radius: 2px; width: 0; }
 
 .toggle-switch {
     display: flex; align-items: center; justify-content: center; gap: 15px; font-size: 0.8rem; font-weight: 700; color: #555;
@@ -327,7 +327,7 @@ ul { list-style: none; }
   position: absolute; content: ""; height: 16px; width: 16px; left: 4px; bottom: 4px;
   background-color: white; transition: .4s; border-radius: 50%;
 }
-input:checked + .slider { background-color: #ffd60b; }
+input:checked + .slider { background-color: #ffe044; }
 input:checked + .slider:before { transform: translateX(26px); }
 
 
@@ -371,7 +371,7 @@ input:checked + .slider:before { transform: translateX(26px); }
 /* --- HIGHLIGHT CARD (Mitte) --- */
 .pricing-card.highlight {
     background: #16181f; /* Etwas dunklerer/edlerer Hintergrund */
-    border: 1px solid #ffd60b; /* Goldener Rand */
+    border: 1px solid #ffe044; /* Goldener Rand */
     padding: 60px 30px; /* Mehr Padding oben/unten macht sie größer */
     z-index: 2;
     box-shadow: 0 10px 50px rgba(0,0,0,0.6); /* Starker Schatten */
@@ -384,7 +384,7 @@ input:checked + .slider:before { transform: translateX(26px); }
     top: 0; 
     left: 50%;
     transform: translate(-50%, -50%); /* Sitzt genau auf der Kante */
-    background: #ffd60b;
+    background: #ffe044;
     color: #000;
     padding: 6px 18px;
     font-weight: 800;
@@ -392,13 +392,13 @@ input:checked + .slider:before { transform: translateX(26px); }
     border-radius: 20px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    box-shadow: 0 5px 15px rgba(255, 214, 11, 0.4);
+    box-shadow: 0 5px 15px rgba(255, 224, 68, 0.4);
 }
 
 /* Icons & Typo */
 .plan-icon {
     font-size: 2.5rem;
-    color: #ffd60b;
+    color: #ffe044;
     margin-bottom: 20px;
 }
 
@@ -603,7 +603,7 @@ input:checked + .slider:before { transform: translateX(26px); }
     justify-content: center;
     align-items: center;
     font-size: 1.4rem;
-    color: #ffd60b;
+    color: #ffe044;
     margin-bottom: 20px;
     border: 1px solid rgba(255,255,255,0.05);
     flex-shrink: 0; /* Icon darf nicht gequetscht werden */
@@ -1252,7 +1252,7 @@ input:checked + .slider:before { transform: translateX(26px); }
 }
 .swiper-pagination-bullet-active {
   opacity: 1;
-  background: #ffd60b; /* Optional: Gelbe Farbe wie auf Website 1 */
+  background: #ffe044; /* Optional: Gelbe Farbe wie auf Website 1 */
 }
 /* =========================================
    MOBILE NAVIGATION (FIX)

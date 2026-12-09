@@ -145,8 +145,8 @@ body {
   letter-spacing: 0;
 }
 .main-heading .highlight {
-  color: #ffd60b;
-  text-shadow: 0 0 0px rgba(255, 214, 11, 0.5);
+  color: #ffe044;
+  text-shadow: 0 0 0px rgba(255, 224, 68, 0.5);
 }
 @media all and (max-width: 767px) {
   .main-heading {
@@ -162,12 +162,12 @@ body {
   margin-bottom: -50px;
 }
 .sub-heading .highlight {
-  color: #ffd60b;
-  text-shadow: 0 0 0px rgba(255, 214, 11, 0.5);
+  color: #ffe044;
+  text-shadow: 0 0 0px rgba(255, 224, 68, 0.5);
   font-weight: 600;
 }
 .inner-heading {
-  color: rgb(255, 214, 11);
+  color: rgb(255, 224, 68);
   text-align: left;;
   font-weight: 600;
   font-size: 25px;
@@ -388,7 +388,7 @@ color: #000000;
   }
   .brete .box .price-tag .tag {
     background-color: transparent;
-    color: #ffd60b;
+    color: #ffe044;
     padding: 0;
     font-size: 1.4rem;
   }
@@ -537,7 +537,7 @@ color: #000000;
 
 .reviews-slider-wrapper .review-next:hover,
 .reviews-slider-wrapper .review-prev:hover {
-    color: #ffd60b;
+    color: #ffe044;
 }
 
 /* Positionierung */
@@ -810,7 +810,7 @@ color: #000000;
   text-align: left;
 }
 .faq .faq-question:hover .faq-icon {
-  border-color: #ffd60b;
+  border-color: #ffe044;
 }
 .faq .faq-icon {
   width: 26px;
@@ -1168,7 +1168,7 @@ color: #000000;
     top: 0; 
     left: 50%;
     transform: translate(-50%, -50%); /* Sitzt genau auf der Kante */
-    background: #ffd60b;
+    background: #ffe044;
     color: #000;
     padding: 6px 18px;
     font-weight: 650;
@@ -1221,7 +1221,7 @@ color: #000000;
 
 .price-main {
   color: #ffffff;
-  text-shadow: 0 0 0px rgba(255,214,11,0.2);
+  text-shadow: 0 0 0px rgba(255,224,68,0.2);
 }
 
 /* Features */
@@ -1656,7 +1656,7 @@ html {
 .inner-heading {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #ffd60b; /* Gold */
+    color: #ffe044; /* Gold */
     margin-bottom: 20px;
     line-height: 1.3;
 }

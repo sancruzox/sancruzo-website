@@ -199,8 +199,8 @@ body {
   margin-bottom: -10px;
 }
 .main-heading .highlight {
-  color: #ffd60b;
-  text-shadow: 0 0 0px rgba(255, 214, 11, 0.5);
+  color: #ffe044;
+  text-shadow: 0 0 0px rgba(255, 224, 68, 0.5);
 }
 @media all and (max-width: 767px) {
   .main-heading {
@@ -219,12 +219,12 @@ body {
   margin-bottom: -50px;
 }
 .sub-heading .highlight {
-  color: #ffd60b;
-  text-shadow: 0 0 0px rgba(255, 214, 11, 0.5);
+  color: #ffe044;
+  text-shadow: 0 0 0px rgba(255, 224, 68, 0.5);
   font-weight: 600;
 }
 .inner-heading {
-  color: rgb(255, 214, 11);
+  color: rgb(255, 224, 68);
   text-align: left;;
   font-weight: 600;
   font-size: 25px;
@@ -507,7 +507,7 @@ color: #000000;
   }
   .brete .box .price-tag .tag {
     background-color: transparent;
-    color: #ffd60b;
+    color: #ffe044;
     padding: 0;
     font-size: 1.4rem;
   }
@@ -656,7 +656,7 @@ color: #000000;
 
 .reviews-slider-wrapper .review-next:hover,
 .reviews-slider-wrapper .review-prev:hover {
-    color: #ffd60b;
+    color: #ffe044;
 }
 
 /* Positionierung */
@@ -929,7 +929,7 @@ color: #000000;
   text-align: left;
 }
 .faq .faq-question:hover .faq-icon {
-  border-color: #ffd60b;
+  border-color: #ffe044;
 }
 .faq .faq-icon {
   width: 26px;
@@ -1324,7 +1324,7 @@ color: #000000;
 
 .price-main {
   color: #ffffff;
-  text-shadow: 0 0 0px rgba(255,214,11,0.2);
+  text-shadow: 0 0 0px rgba(255,224,68,0.2);
 }
 
 /* Features */
@@ -1608,7 +1608,7 @@ html {
 
 /* Produkt Titel */
 .artist-cross-sell .product-name {
-  color: #ffd60b; /* Dein Gold-Ton */
+  color: #ffe044; /* Dein Gold-Ton */
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 10px;
@@ -1706,7 +1706,7 @@ html {
 .inner-heading {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #ffd60b; /* Gold */
+    color: #ffe044; /* Gold */
     margin-bottom: 20px;
     line-height: 1.3;
 }
@@ -1883,7 +1883,7 @@ html {
 /* 2. Die Bestseller Karte (Rechts) - JETZT GLEICHE GRÖSSE */
 .pricing-card.premium-card {
     /* Design: Gold & Dunkel */
-    border: 2px solid #ffd60b;
+    border: 2px solid #ffe044;
     background: linear-gradient(145deg, #161616, #080808);
     
     /* WICHTIG: Kein "transform: scale" mehr -> gleiche Größe wie links */
@@ -1893,7 +1893,7 @@ html {
     z-index: 1;
     
     /* Etwas Schatten für den Glow, aber die Box bleibt am Boden */
-    box-shadow: 0 5px 30px rgba(255, 214, 11, 0.15);
+    box-shadow: 0 5px 30px rgba(255, 224, 68, 0.15);
 }
 
 /* Der Badge "BESTSELLER" */
@@ -1903,7 +1903,7 @@ html {
     left: 50%;
     transform: translateX(-50%);
     
-    background-color: #ffd60b;
+    background-color: #ffe044;
     color: #000;
     padding: 6px 18px;
     font-weight: 800;
@@ -1918,7 +1918,7 @@ html {
 /* "Du sparst 89%" Text */
 .savings-text {
     text-align: center;
-    color: #ffd60b;
+    color: #ffe044;
     font-size: 0.9rem;
     margin-top: 15px;
     font-weight: 650;
@@ -1995,7 +1995,7 @@ html {
   color: #B7B7B7;
   margin: 0.654em 0 0;          /* 17 / 26 */
 }
-.plugin-teaser-accent { color: #ffd60b; }
+.plugin-teaser-accent { color: #ffe044; }
 
 /* ----- Plugin-Karussell: 3 Reihen, Mitte gross und vorne, oben/unten
    kleiner und abgedunkelt. Alle Masse in em der Titelgroesse. ----- */
@@ -2118,14 +2118,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   text-wrap: balance;
   margin: 0.76em 0 0;
 }
-.fg-accent { color: #ffd60b; }
-.fg-serif {
-  font-family: "Instrument Serif", "Playfair Display", serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.05em;                 /* 42px neben 40px */
-  letter-spacing: -0.02em;
-}
+.fg-accent { color: #ffe044; }
 
 /* ----- Buttons: gelbe Pille und dunkle Pille. Schattenformen als SVG, links und
    rechts an den Ecken verankert, damit sie sich bei anderer Breite nicht verziehen. ----- */
@@ -2210,16 +2203,26 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
 }
 
 /* ----- Hero ----- */
+/* Hero = Eyebrow + Heading, ohne Subheading (Figma 518:739).
+   Eyebrow 124, Heading 152-219, Button 266 (px ab Hero-Oberkante) */
+.hero-eyebrow {
+  font-family: "Geist Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #909090;
+  text-align: center;
+  margin: 20px 0 7.2px;
+}
 .main-heading {
   font-family: "Geist", "Montserrat", sans-serif;
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-.main-heading .fg-serif {
-  font-size: 1.031em;                /* 80px neben 77.6px */
-  letter-spacing: -0.04em;
-  white-space: nowrap;
+  font-size: 63.5px;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  margin-bottom: -35.3px;            /* Button bleibt auf 266 px */
 }
 .hero .sub-heading {
   font-family: "Geist", "Montserrat", sans-serif;
@@ -2236,8 +2239,9 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
     font-size: clamp(2.4rem, 11.5vw, 3.4rem);
     font-weight: 500;
     line-height: 1.1;
-    margin-bottom: 0;
+    margin-bottom: -4px;
   }
+  .hero-eyebrow { font-size: 13px; margin: 0 0 6px; }
   .hero .buy-button-wrapper .buy-button.sc-btn { padding: 0 64px; }
 }
 
@@ -2325,7 +2329,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   border-radius: 50%;
   background: #a7a7a7;
 }
-.wf-tab:focus-visible { outline: 2px solid #ffd60b; outline-offset: 3px; border-radius: 12px; }
+.wf-tab:focus-visible { outline: 2px solid #ffe044; outline-offset: 3px; border-radius: 12px; }
 .wf-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2483,7 +2487,7 @@ html { background-image: linear-gradient(#0a0c13, #0a0c14); }
   padding: 1px 27px 0;        /* Breite wie Figma (135 px); 1px oben setzt den Text wie in Figma minimal tiefer */
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: url("img/glow/badge-glow.svg") 0 0 / 100% 100% no-repeat;
-  color: #ffd60b;
+  color: #ffe044;
   font-family: "Geist", "Montserrat", sans-serif;
   font-size: 13.6px;
   font-weight: 500;
@@ -2607,3 +2611,22 @@ body:not(.sc-glossy) .pricing-card .plan-button.sc-btn.sc-btn--dark:hover {
   color: #fff;
   filter: none;
 }
+
+/* Hero mit Heading + Subheading (Pro Vocal, Figma 742:747):
+   Heading 118-185, Subheading 193-217, Button 266 (px ab Hero-Oberkante) */
+.hero--sub .main-heading { margin-top: 14px; margin-bottom: 0; }
+.hero--sub .sub-heading {
+  font-size: 16px;
+  line-height: 24px;
+  color: #c8c8c8;
+  margin-top: 7.7px;
+  margin-bottom: -33px;
+}
+@media (max-width: 767px) {
+  .hero--sub .main-heading { margin-top: 0; }
+  .hero--sub .sub-heading { margin-top: 10px; margin-bottom: -38px; }
+}
+
+/* Hero-Kaufbutton im entsaettigten Markengelb (Figma ScBrandEntsättigt #FFE044) */
+body:not(.sc-glossy) .hero .buy-button-wrapper .buy-button.sc-btn,
+body:not(.sc-glossy) .hero .buy-button-wrapper .buy-button.sc-btn:hover { background: #ffe044; }
