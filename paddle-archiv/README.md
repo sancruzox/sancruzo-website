@@ -1,6 +1,6 @@
 # Paddle-Archiv
 
-Die Checkouts laufen aktuell über **Shopify** (`https://www.sancruzo.de/cart/<Variant-ID>:1`).
+Die Checkouts laufen aktuell über **Shopify** (`https://shop.sancruzo.com/cart/<Variant-ID>:1`).
 Alle Paddle-Daten sind hier und direkt in den Seiten gesichert, damit später mit einem Befehl wieder umgestellt werden kann.
 
 ## Was wo liegt
@@ -14,7 +14,7 @@ Alle Paddle-Daten sind hier und direkt in den Seiten gesichert, damit später mi
 Außerdem trägt jeder Kaufbutton auf den Seiten weiterhin seine Paddle-ID als Attribut, zum Beispiel:
 
 ```html
-<a href="https://www.sancruzo.de/cart/60951165894986:1" data-paddle-price="pri_01ktkwff3eccqk8yt1zvmapbrj" …>
+<a href="https://shop.sancruzo.com/cart/60951165894986:1" data-paddle-price="pri_01ktkwff3eccqk8yt1zvmapbrj" …>
 ```
 
 ## Umstellen
@@ -34,5 +34,5 @@ Danach committen und pushen.
 - **Zahnlücke** hat noch keinen Paddle-Preis und bleibt immer auf Shopify. Vor einer Umstellung in Paddle anlegen und in `produkte.json` sowie bei `PRODUCTS` in `checkout.html` nachtragen. Danach am Button `data-paddle-price` ergänzen.
 - Paddle funktioniert nur auf Domains, die in Paddle freigegeben sind.
 - Paddle sortiert die Zahlarten nach dem Land der IP. Bei deutschen Kunden steht PayPal deshalb vorne.
-- Das Warenkorb-Icon in der Navigation (`/cart`) führt immer zu Shopify.
+- Das Warenkorb-Icon in der Navigation (`https://shop.sancruzo.com/cart`) führt immer zu Shopify.
 - Neue Produkte: in `produkte.json` eintragen und am Button `data-paddle-price="pri_…"` setzen. Erst dann erfasst das Skript sie.

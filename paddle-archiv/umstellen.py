@@ -2,7 +2,7 @@
 """Kauf-Buttons zwischen Shopify und Paddle umschalten.
 
 Jeder Kaufen-Button traegt beide Ziele:
-  href="https://www.sancruzo.de/cart/<ID>:1"   (Shopify)
+  href="https://shop.sancruzo.com/cart/<ID>:1"   (Shopify)
   data-paddle-price="pri_..."                  (Paddle)
 
 Aufruf aus dem Repo-Ordner:
@@ -36,7 +36,7 @@ def main(ziel):
         def tausch(m):
             tag, pri = m.group(0), m.group(1)
             neu = (f'/checkout.html?price={pri}' if ziel == 'paddle'
-                   else f'https://www.sancruzo.de/cart/{SHOP[pri]}:1')
+                   else f'https://shop.sancruzo.com/cart/{SHOP[pri]}:1')
             return re.sub(r'href="[^"]*"', f'href="{neu}"', tag, count=1)
         if ziel == 'status':
             for m in a_tag.finditer(s):
